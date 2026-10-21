@@ -114,7 +114,10 @@ IMAGE_CMD:ubi() {
 IMAGE_CMD:ubi[depends] = "${PN}:do_transform_template"
 
 # image conversions
-IMAGE_CONVERSIONS = "gz xz zst zck"
+IMAGE_CONVERSIONS = "bz2 gz xz zst zck"
+
+CONVERSION_CMD:bz2 = "${SUDO_CHROOT} sh -c 'pbzip2 -f -k ${IMAGE_FILE_CHROOT} > ${IMAGE_FILE_CHROOT}.bz2'"
+CONVERSION_DEPS:bz2 = "pbzip2"
 
 CONVERSION_CMD:gz = "${SUDO_CHROOT} sh -c 'gzip -f -9 -n -c --rsyncable ${IMAGE_FILE_CHROOT} > ${IMAGE_FILE_CHROOT}.gz'"
 CONVERSION_DEPS:gz = "gzip"
